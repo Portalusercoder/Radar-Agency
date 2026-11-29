@@ -1778,7 +1778,6 @@ html[dir="rtl"] .nav-drop__more:hover svg {
 .svx-hero {
   --hero-fg: #14161c;
   --hero-muted: #6b7080;
-  --svx-accent: #fd8256;
   position: relative;
   overflow-x: clip;
   background: #fff;
@@ -1880,19 +1879,6 @@ html[dir="rtl"] .svx-title {
   object-fit: cover;
 }
 
-/* A flat brand-colour circle peeking out behind the photo corner */
-.svx-hero__photo::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -5%;
-  inset-inline-end: -4%;
-  width: 46%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--svx-accent);
-}
-
 @media (min-width: 980px) {
   .svx-hero__frame {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -1915,11 +1901,6 @@ html[dir="rtl"] .svx-title {
     height: calc(100svh - 7.25rem);
   }
 
-  .svx-hero__photo::before {
-    top: 3%;
-    inset-inline-end: -6%;
-    width: 40%;
-  }
 }
 
 /* What's included: hairline rows, journal style */
@@ -2090,21 +2071,6 @@ html[dir="rtl"] .svx-why__btn .hero-cta__arrow {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
     gap: clamp(2rem, 6vw, 5rem);
     align-items: start;
-  }
-}
-
-/* Numbers: coral band, like the landing page */
-.svx-stats .impact-grid {
-  width: min(100%, 60rem);
-}
-
-.svx-stats .impact-value {
-  font-size: clamp(2.6rem, 5.4vw, 4rem);
-}
-
-@media (min-width: 768px) {
-  .svx-stats .impact-grid {
-    grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
   }
 }
 

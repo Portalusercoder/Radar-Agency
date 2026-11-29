@@ -5,6 +5,7 @@ import { SiteLoader } from "./components/SiteLoader";
 import { LEGACY_SERVICE_SLUGS, SERVICES, servicePath } from "./data";
 import { I18nProvider } from "./i18n";
 import { LeadProvider } from "./lead";
+import { scrollToTop } from "./scroll";
 import { Blog } from "./pages/Blog";
 import { Contract } from "./pages/Contract";
 import { Home } from "./pages/Home";
@@ -36,7 +37,7 @@ function ScrollTop() {
         return;
       }
     }
-    window.scrollTo(0, 0);
+    scrollToTop();
   }, [pathname, hash]);
   return null;
 }

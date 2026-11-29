@@ -7,14 +7,6 @@ import { getService, SERVICE_IMAGES, SERVICES, serviceLeadValue, servicePath, SI
 import { useI18n } from "../i18n";
 import { useLead } from "../lead";
 
-/** One brand colour per service, used for the shape behind the hero photo. */
-const ACCENTS: Record<string, string> = {
-  "media-buying": "#fd8256",
-  "store-design": "#5070ff",
-  branding: "#ffde6a",
-  "content-creation": "#fd8256",
-};
-
 const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
 function pad(n: number, isAr: boolean) {
@@ -57,7 +49,7 @@ export function Service({ slug }: { slug: string }) {
 
   return (
     <main className="relative z-[1]">
-      <section className="svx-hero" style={{ ["--svx-accent" as string]: ACCENTS[slug] } as CSSProperties}>
+      <section className="svx-hero">
         <div className="svx-hero__frame">
           <div className="svx-hero__copy">
             <p className="svx-meta">
@@ -139,24 +131,6 @@ export function Service({ slug }: { slug: string }) {
               {t(ui.home.requestService)}
               <ArrowIcon />
             </button>
-          </div>
-        </div>
-      </section>
-
-      <section className="section impact-section svx-stats">
-        <div className="wrap">
-          <div className="impact">
-            <h2 className="sr-only">{t(ui.home.numbersTitle)}</h2>
-            <div className="impact-grid" style={{ ["--n" as string]: service.stats.length } as CSSProperties}>
-              {service.stats.map((stat) => (
-                <article key={stat.label.en} className="impact-item">
-                  <p className="impact-value" dir="ltr">
-                    {t(stat.value)}
-                  </p>
-                  <p className="impact-label">{t(stat.label)}</p>
-                </article>
-              ))}
-            </div>
           </div>
         </div>
       </section>

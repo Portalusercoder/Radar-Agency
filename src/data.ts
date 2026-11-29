@@ -45,7 +45,6 @@ export type ServicePage = {
   customPrice?: boolean;
   includes: { title: Text; text: Text }[];
   why: Text;
-  stats: { value: Text; label: Text }[];
 };
 
 /** Cover photo per service, used by the navbar menu and the home accordion. */
@@ -80,11 +79,6 @@ export const SERVICES: ServicePage[] = [
       ar: "السوق السعودي يدفع أكثر من 86٪ من إنفاقه الإعلاني على السوشيال. اللي يفرّق مو الحضور، اللي يفرّق ربط الإعلان بمتجرك وقياس الطلب.",
       en: "Saudi advertisers put most of their digital spend on social. Presence is not the difference. Tying the ad to the store and measuring orders is.",
     },
-    stats: [
-      { value: { ar: "+12", en: "+12" }, label: { ar: "ROAS حققناه لعملاء", en: "ROAS delivered for clients" } },
-      { value: { ar: "+5 مليون", en: "+5M" }, label: { ar: "ريال صرف إعلاني أديرناه", en: "SAR in ad spend managed" } },
-      { value: { ar: "+400", en: "+400" }, label: { ar: "حملة أطلقناها", en: "campaigns launched" } },
-    ],
   },
   {
     slug: "store-design",
@@ -109,11 +103,6 @@ export const SERVICES: ServicePage[] = [
       ar: "أكثر من 68 ألف تاجر يبيعون على سلة. المتجر الحلو بدون رحلة شراء واضحة وتتبع إعلاني متجر يتفرّج عليه الناس وما يطلبون.",
       en: "More than 68,000 merchants sell on Salla. A beautiful store with no clear buying path and no tracking is a store people browse and do not buy from.",
     },
-    stats: [
-      { value: { ar: "48٪", en: "48%" }, label: { ar: "تحسين تحويل بعد إعادة تصميم", en: "conversion lift after redesign" } },
-      { value: { ar: "+20", en: "+20" }, label: { ar: "متجر صممناه", en: "stores designed" } },
-      { value: { ar: "4.9/5", en: "4.9/5" }, label: { ar: "تقييم العملاء", en: "client rating" } },
-    ],
   },
   {
     slug: "branding",
@@ -139,11 +128,6 @@ export const SERVICES: ServicePage[] = [
       ar: "في سوق مزدحم بالإعلانات العمودية، العلامة الضعيفة تأكل الميزانية قبل ما يوصل العميل. الهوية الواضحة تخلي كل ريال إعلان يشتغل أكثر.",
       en: "In a feed full of vertical ads, a weak brand spends the budget before the customer arrives. A clear identity makes every riyal of advertising work harder.",
     },
-    stats: [
-      { value: { ar: "+1,000", en: "+1,000" }, label: { ar: "تصميم نفّذناه", en: "designs delivered" } },
-      { value: { ar: "95٪", en: "95%" }, label: { ar: "التزام بالتسليم", en: "on-time delivery" } },
-      { value: { ar: "+10", en: "+10" }, label: { ar: "هويات أعدنا بناءها", en: "identities rebuilt" } },
-    ],
   },
   {
     slug: "content-creation",
@@ -168,11 +152,6 @@ export const SERVICES: ServicePage[] = [
       ar: "سناب شات يوصل قرابة 90٪ من البالغين في السعودية. تيك توك هو أكبر جمهور. لو المحتوى منسوخ من انستقرام، السوق يحس فورًا.",
       en: "Snapchat still reaches most Saudi adults. TikTok is the largest audience. Reposted Instagram content is obvious here.",
     },
-    stats: [
-      { value: { ar: "+40", en: "+40" }, label: { ar: "عميل إدارة محتوى", en: "content retainers" } },
-      { value: { ar: "+500", en: "+500" }, label: { ar: "نص كتبناه", en: "pieces of copy written" } },
-      { value: { ar: "شهري", en: "Monthly" }, label: { ar: "تقرير ثابت", en: "fixed report" } },
-    ],
   },
 ];
 
