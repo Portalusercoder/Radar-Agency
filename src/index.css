@@ -1787,8 +1787,7 @@ html[dir="rtl"] .nav-drop__more:hover svg {
 .svx-hero__frame {
   display: grid;
   gap: 2.25rem;
-  align-items: end;
-  padding: 6.25rem var(--page-x) 0;
+  padding: 5rem 0 0;
 }
 
 .svx-hero__copy {
@@ -1796,6 +1795,8 @@ html[dir="rtl"] .nav-drop__more:hover svg {
   gap: 1.35rem;
   align-content: center;
   max-width: 38rem;
+  padding-inline: var(--page-x);
+  padding-bottom: 3rem;
 }
 
 .svx-meta {
@@ -1862,45 +1863,51 @@ html[dir="rtl"] .svx-title {
   font-size: inherit;
 }
 
+/* Phones: the photo is the first screen, edge to edge, and the copy follows below */
 .svx-hero__photo {
   position: relative;
-  isolation: isolate;
+  order: -1;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  max-height: min(68vh, 34rem);
+  height: calc(100svh - 5rem);
+  min-height: 26rem;
 }
 
 .svx-hero__photo img {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 1.85rem 1.85rem 0 0;
+  border-radius: 0;
   background: #ece8e1;
   object-fit: cover;
 }
 
+/* Desktop: the photo fills the right half of the viewport, edge to edge, from under the nav to the bottom */
 @media (min-width: 980px) {
   .svx-hero__frame {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: clamp(2rem, 5vw, 5rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4.5rem);
     align-items: stretch;
     min-height: 100svh;
-    padding-top: 4.4rem;
+    padding: 4.4rem 0 0 var(--page-x);
+  }
+
+  /* Arabic lays out right to left, so the bleed moves to the left edge */
+  html[dir="rtl"] .svx-hero__frame {
+    padding: 4.4rem var(--page-x) 0 0;
   }
 
   .svx-hero__copy {
+    padding: 0;
     padding-bottom: clamp(2rem, 5vh, 3.5rem);
   }
 
   .svx-hero__photo {
-    align-self: end;
-    justify-self: end;
-    width: min(100%, 36rem);
-    aspect-ratio: auto;
-    max-height: none;
-    height: calc(100svh - 7.25rem);
+    order: 0;
+    height: calc(100svh - 4.4rem);
+    min-height: 0;
+    align-self: stretch;
+    justify-self: stretch;
   }
-
 }
 
 /* What's included: hairline rows, journal style */
@@ -4324,4 +4331,57 @@ html[dir="rtl"] .wk-article__body {
   .work-slide--active {
     opacity: 1;
   }
+}
+
+
+.wk-article__h,
+.wk-article__h3 {
+  margin: 1.75rem 0 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.wk-article__h { font-size: clamp(1.4rem, 2.4vw, 1.85rem); }
+.wk-article__h3 { font-size: clamp(1.15rem, 2vw, 1.35rem); }
+
+html[dir="rtl"] .wk-article__h,
+html[dir="rtl"] .wk-article__h3 {
+  letter-spacing: 0;
+}
+
+.wk-article__figure {
+  margin: 0.35rem 0 0.15rem;
+}
+
+.wk-article__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.35rem;
+}
+
+.wk-article__caption {
+  margin-top: 0.55rem;
+  color: var(--mute, #6b7080);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.wk-article__video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.35rem;
+  background: #0f1117;
+}
+
+.wk-article__video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }

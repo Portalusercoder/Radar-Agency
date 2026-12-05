@@ -4,6 +4,7 @@ import { WorkCard } from "../components/WorkCard";
 import { WorkHeading } from "../components/WorkHeading";
 import { ui } from "../copy";
 import { PORTFOLIO, type WorkCategory } from "../data";
+import { useAppPath } from "../hooks/useAppPath";
 import { useI18n } from "../i18n";
 import { useLead } from "../lead";
 
@@ -18,6 +19,7 @@ export function Portfolio() {
   const [filter, setFilter] = useState<(typeof filters)[number]["key"]>("all");
   const { openLead } = useLead();
   const { t, isAr } = useI18n();
+  const path = useAppPath();
   const locale = isAr ? "ar" : "en";
 
   const items = useMemo(
@@ -64,7 +66,7 @@ export function Portfolio() {
               {items.map((item, index) => (
                 <WorkCard
                   key={item.id}
-                  to={item.to ?? "/portfolio"}
+                  to={path(item.to ?? "/portfolio")}
                   img={item.img}
                   tag={t(ui.work[item.category])}
                   name={t(item.title)}

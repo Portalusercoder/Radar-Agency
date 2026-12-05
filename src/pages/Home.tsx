@@ -9,8 +9,10 @@ import { StatCards } from "../components/StatCards";
 import { WhoWeAre } from "../components/WhoWeAre";
 import { WorkCarousel } from "../components/WorkCarousel";
 import { ui } from "../copy";
-import { POSTS } from "../data";
-import { useI18n } from "../i18n";
+import { POSTS } from "../content/posts";
+import { useAppPath } from "../hooks/useAppPath";
+import { DESCRIPTIONS, TITLES, useI18n } from "../i18n";
+import { Seo } from "../components/Seo";
 
 function ArrowIcon() {
   return (
@@ -21,11 +23,13 @@ function ArrowIcon() {
 }
 
 export function Home() {
-  const { t, isAr } = useI18n();
+  const { t, isAr, locale } = useI18n();
+  const path = useAppPath();
   const lines = isAr ? ui.home.h1Lines.ar : ui.home.h1Lines.en;
 
   return (
     <main className="relative z-[1]">
+      <Seo locale={locale} path="/" title={TITLES} description={DESCRIPTIONS} />
       <section id="home-hero" className="hero">
         <div className="hero__frame">
           <div className="hero__copy">
@@ -43,11 +47,11 @@ export function Home() {
             </div>
 
             <div className="hero__ctas">
-              <Link to="/portfolio" className="hero-cta hero-cta--primary">
+              <Link to={path("/portfolio")} className="hero-cta hero-cta--primary">
                 {t(ui.home.workGear)}
                 <ArrowIcon />
               </Link>
-              <Link to="/#work" className="hero-cta hero-cta--ghost">
+              <Link to={path("/#work")} className="hero-cta hero-cta--ghost">
                 {t(ui.home.workGear)}
                 <ArrowIcon />
               </Link>
@@ -97,7 +101,7 @@ export function Home() {
                 <p className="kicker">{t(ui.home.packsKicker)}</p>
                 <h2 className="display mt-4 text-[clamp(2rem,4.6vw,4.2rem)]">{t(ui.home.packsBannerTitle)}</h2>
                 <p className="mt-5 max-w-xl text-[1.02rem] leading-8 text-muted">{t(ui.home.packsBannerText)}</p>
-                <Link to="/packages" className="btn-pill btn-night mt-8">
+                <Link to={path("/packages")} className="btn-pill btn-night mt-8">
                   {t(ui.home.packsBannerCta)}
                 </Link>
               </div>
@@ -148,7 +152,7 @@ export function Home() {
                   <ul className="journal-group__list">
                     {items.map((post) => (
                       <li key={post.slug}>
-                        <Link to={`/blog/${post.slug}`} className="journal-link">
+                        <Link to={path(`/blog/${post.slug}`)} className="journal-link">
                           <span className="journal-link__title">{t(post.title)}</span>
                           <span className="journal-link__meta">{t(post.date)}</span>
                           <span className="journal-link__arrow" aria-hidden>
@@ -163,7 +167,7 @@ export function Home() {
             })}
           </div>
 
-          <Link to="/blog" className="journal-all">
+          <Link to={path("/blog")} className="journal-all">
             {t(ui.home.allPosts)}
           </Link>
         </div>

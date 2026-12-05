@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ui } from "../copy";
 import { SERVICES, serviceLeadValue, servicePath } from "../data";
+import { useAppPath } from "../hooks/useAppPath";
 import { useI18n } from "../i18n";
 import { useLead } from "../lead";
 
@@ -25,6 +26,7 @@ const skins = [
 ];
 
 export function ServicesStack() {
+  const path = useAppPath();
   const { t } = useI18n();
   const { openLead } = useLead();
   const pin = useRef<HTMLElement>(null);
@@ -104,7 +106,7 @@ export function ServicesStack() {
               </div>
               <p>{t(service.promise)}</p>
               <div className="svc-actions">
-                <Link to={servicePath(service.slug)}>{t(ui.home.learnMore)}</Link>
+                <Link to={path(servicePath(service.slug))}>{t(ui.home.learnMore)}</Link>
                 <button type="button" onClick={() => openLead({ service: serviceLeadValue(service.slug) })}>
                   {t(ui.home.requestService)}
                 </button>

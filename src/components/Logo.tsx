@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ui } from "../copy";
+import { useAppPath } from "../hooks/useAppPath";
 import { useI18n } from "../i18n";
 
 const CORAL = "#fd8256";
@@ -38,8 +39,9 @@ export function Mark({
 
 export function Logo({ inverted = false }: { inverted?: boolean }) {
   const { t } = useI18n();
+  const path = useAppPath();
   return (
-    <Link to="/" className="flex shrink-0 items-center no-underline" aria-label={t(ui.brandHome)}>
+    <Link to={path("/")} className="flex shrink-0 items-center no-underline" aria-label={t(ui.brandHome)}>
       <Mark inverted={inverted} className="h-7 w-[5.6rem]" />
     </Link>
   );

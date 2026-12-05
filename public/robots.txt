@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://radaragency.sa/sitemap.xml

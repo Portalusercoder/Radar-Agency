@@ -1,12 +1,14 @@
 import { Link } from "react-router-dom";
 import { ui } from "../copy";
 import { SITE } from "../data";
+import { useAppPath } from "../hooks/useAppPath";
 import { useI18n } from "../i18n";
 import { useLead } from "../lead";
 
 export function Footer() {
   const { openLead } = useLead();
   const { t } = useI18n();
+  const path = useAppPath();
   const year = new Date().getFullYear();
 
   return (
@@ -26,20 +28,20 @@ export function Footer() {
               <div className="foot-cols">
                 <div>
                   <p>{t(ui.footer.nav)}</p>
-                  <Link to="/">{t(ui.nav.home)}</Link>
-                  <Link to="/#services">{t(ui.nav.services)}</Link>
-                  <Link to="/portfolio">{t(ui.nav.work)}</Link>
-                  <Link to="/packages">{t(ui.nav.packages)}</Link>
-                  <Link to="/#who-we-are">{t(ui.home.aboutKicker)}</Link>
+                  <Link to={path("/")}>{t(ui.nav.home)}</Link>
+                  <Link to={path("/#services")}>{t(ui.nav.services)}</Link>
+                  <Link to={path("/portfolio")}>{t(ui.nav.work)}</Link>
+                  <Link to={path("/packages")}>{t(ui.nav.packages)}</Link>
+                  <Link to={path("/#who-we-are")}>{t(ui.home.aboutKicker)}</Link>
                   <button type="button" onClick={() => openLead()}>
                     {t(ui.footer.contact)}
                   </button>
                 </div>
                 <div>
                   <p>{t(ui.footer.site)}</p>
-                  <Link to="/blog">{t(ui.nav.blog)}</Link>
-                  <Link to="/terms">{t(ui.footer.terms)}</Link>
-                  <Link to="/contract">{t(ui.footer.contract)}</Link>
+                  <Link to={path("/blog")}>{t(ui.nav.blog)}</Link>
+                  <Link to={path("/terms")}>{t(ui.footer.terms)}</Link>
+                  <Link to={path("/contract")}>{t(ui.footer.contract)}</Link>
                   <a href={SITE.jobs}>{t(ui.footer.jobs)}</a>
                   <a href={SITE.dashboard}>{t(ui.nav.login)}</a>
                 </div>

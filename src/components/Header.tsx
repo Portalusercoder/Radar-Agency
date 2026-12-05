@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { navLinks, ui } from "../copy";
 import { SERVICE_IMAGES, SERVICES, servicePath, SITE } from "../data";
+import { useAppPath } from "../hooks/useAppPath";
 import { useI18n } from "../i18n";
 import { useLead } from "../lead";
 import { Logo } from "./Logo";
@@ -9,6 +10,7 @@ import { Logo } from "./Logo";
 export function Header() {
   const { openLead } = useLead();
   const { t, isAr, toggleLocale } = useI18n();
+  const path = useAppPath();
   const { pathname, hash } = useLocation();
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -144,7 +146,7 @@ export function Header() {
                   <div className="nav-drop__card">
                     {SERVICES.map((service) => (
                       <div key={service.slug} className="nav-drop__col">
-                        <Link to={servicePath(service.slug)} className="nav-drop__photo" tabIndex={-1} aria-hidden>
+                        <Link to={path(servicePath(service.slug))} className="nav-drop__photo" tabIndex={-1} aria-hidden>
                           <img src={SERVICE_IMAGES[service.slug]} alt="" loading="lazy" decoding="async" />
                           <span>{t(service.nav)}</span>
                         </Link>
@@ -152,13 +154,13 @@ export function Header() {
                         <ul className="nav-drop__list">
                           {service.includes.slice(0, 3).map((item) => (
                             <li key={item.title.en}>
-                              <Link to={servicePath(service.slug)} className="nav-drop__item">
+                              <Link to={path(servicePath(service.slug))} className="nav-drop__item">
                                 {t(item.title)}
                               </Link>
                             </li>
                           ))}
                         </ul>
-                        <Link to={servicePath(service.slug)} className="nav-drop__more">
+                        <Link to={path(servicePath(service.slug))} className="nav-drop__more">
                           {t(ui.nav.explore)} {t(service.nav)}
                           <svg viewBox="0 0 12 12" width="11" height="11" fill="none" aria-hidden>
                             <path d="M3 9 9 3M4.5 3H9v4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -170,7 +172,7 @@ export function Header() {
                 </div>
               </div>
             ) : (
-              <Link key={link.to} to={link.to} className="nav-bar__link">
+              <Link key={link.to} to={path(link.to)} className="nav-bar__link">
                 {t(link.label)}
               </Link>
             ),
@@ -237,7 +239,7 @@ export function Header() {
                   {SERVICES.map((service) => (
                     <Link
                       key={service.slug}
-                      to={servicePath(service.slug)}
+                      to={path(servicePath(service.slug))}
                       onClick={() => setMenu(false)}
                       className="min-h-11 py-2 text-lg text-muted no-underline"
                     >
@@ -249,7 +251,7 @@ export function Header() {
             ) : (
               <Link
                 key={link.to}
-                to={link.to}
+                to={path(link.to)}
                 onClick={() => setMenu(false)}
                 className="min-h-14 border-b border-line py-4 text-2xl text-night no-underline"
               >

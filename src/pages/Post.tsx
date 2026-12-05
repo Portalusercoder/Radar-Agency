@@ -1,20 +1,22 @@
 import { Navigate, useParams } from "react-router-dom";
 import { CtaBand } from "../components/CtaBand";
+import { PostBody } from "../components/PostBody";
+import { Seo } from "../components/Seo";
 import { WorkCard } from "../components/WorkCard";
+import { getPost, POSTS } from "../content/posts";
 import { ui } from "../copy";
-import { getPost, POSTS } from "../data";
+import { useAppPath } from "../hooks/useAppPath";
 import { useI18n } from "../i18n";
 import { useLead } from "../lead";
-
-const shots = ["/media/snap.jpg", "/media/bags.jpg", "/media/store.jpg", "/media/city.jpg"];
 
 export function Post() {
   const { slug = "" } = useParams();
   const post = getPost(slug);
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { openLead } = useLead();
+  const path = useAppPath();
 
-  if (!post) return <Navigate to="/blog" replace />;
+  if (!post) return <Navigate to={path("/blog")} replace />;
 
   const title = t(post.title);
   const related = POSTS.filter((item) => item.slug !== post.slug).slice(0, 3);
@@ -34,6 +36,15 @@ export function Post() {
 
   return (
     <main className="wk relative z-[1]">
+      <Seo
+        locale={locale}
+        path={`/blog/${post.slug}`}
+        title={post.seoTitle}
+        description={post.seoDescription}
+        image={post.coverImage}
+        type="article"
+      />
+
       <section className="wk-top wk-post-top">
         <div className="wrap wk-post-head">
           <p className="work-show__meta">
@@ -46,9 +57,7 @@ export function Post() {
 
       <article className="wk-article">
         <div className="wk-article__body">
-          {post.body.map((paragraph) => (
-            <p key={paragraph.en}>{t(paragraph)}</p>
-          ))}
+          <PostBody post={post} locale={locale} />
         </div>
         <button type="button" onClick={share} className="btn-pill btn-line wk-article__share">
           {t(ui.blog.share)}
@@ -62,8 +71,8 @@ export function Post() {
             {related.map((item, index) => (
               <WorkCard
                 key={item.slug}
-                to={`/blog/${item.slug}`}
-                img={shots[index % shots.length]}
+                to={path(`/blog/${item.slug}`)}
+                img={item.coverImage}
                 tag={t(item.category === "cases" ? ui.blog.cases : ui.blog.journal)}
                 name={t(item.title)}
                 sub={t(item.date)}

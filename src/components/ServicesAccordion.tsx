@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ui } from "../copy";
 import { SERVICE_IMAGES as IMAGES, SERVICES as SERVICE_PAGES, servicePath } from "../data";
+import { useAppPath } from "../hooks/useAppPath";
 import { useI18n } from "../i18n";
 
 const SERVICES = SERVICE_PAGES.map((service) => ({
@@ -13,6 +14,7 @@ const SERVICES = SERVICE_PAGES.map((service) => ({
 
 export function ServicesAccordion() {
   const { t, isAr } = useI18n();
+  const path = useAppPath();
 
   return (
     <section id="services" className="journal section" aria-labelledby="services-display">
@@ -47,7 +49,7 @@ export function ServicesAccordion() {
               {SERVICES.map((item) => (
                 <li key={item.slug}>
                   <Link
-                    to={servicePath(item.slug)}
+                    to={path(servicePath(item.slug))}
                     className="journal-link journal-link--rich"
                     style={{ ["--svc-img" as string]: `url(${item.image})` }}
                   >

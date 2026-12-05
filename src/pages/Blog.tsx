@@ -1,9 +1,12 @@
 import { useMemo, useState } from "react";
 import { CtaBand } from "../components/CtaBand";
+import { Seo } from "../components/Seo";
 import { WorkCard } from "../components/WorkCard";
 import { WorkHeading } from "../components/WorkHeading";
+import { POSTS } from "../content/posts";
+import type { PostCategory } from "../content/types";
 import { ui } from "../copy";
-import { POSTS, type PostCategory } from "../data";
+import { useAppPath } from "../hooks/useAppPath";
 import { useI18n } from "../i18n";
 import { useLead } from "../lead";
 
@@ -13,14 +16,12 @@ const cats: { key: "all" | PostCategory; label: typeof ui.blog.all }[] = [
   { key: "cases", label: ui.blog.cases },
 ];
 
-const shots = ["/media/snap.jpg", "/media/bags.jpg", "/media/store.jpg", "/media/phone.jpg"];
-
 export function Blog() {
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState<(typeof cats)[number]["key"]>("all");
-  const { t, isAr } = useI18n();
+  const { t, isAr, locale } = useI18n();
   const { openLead } = useLead();
-  const locale = isAr ? "ar" : "en";
+  const path = useAppPath();
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -33,6 +34,13 @@ export function Blog() {
 
   return (
     <main className="wk relative z-[1]">
+      <Seo
+        locale={locale}
+        path="/blog"
+        title={ui.blog.title}
+        description={ui.blog.lead}
+      />
+
       <section className="wk-top">
         <div className="wrap work-show__head">
           <p className="work-show__meta">{t(ui.blog.metaTop)}</p>
@@ -77,8 +85,8 @@ export function Blog() {
               {results.map((post, index) => (
                 <WorkCard
                   key={post.slug}
-                  to={`/blog/${post.slug}`}
-                  img={shots[index % shots.length]}
+                  to={path(`/blog/${post.slug}`)}
+                  img={post.coverImage}
                   tag={t(post.category === "cases" ? ui.blog.cases : ui.blog.journal)}
                   name={t(post.title)}
                   sub={t(post.date)}

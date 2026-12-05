@@ -1,11 +1,10 @@
-import { useEffect } from "react";
-import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
+import type { RouteRecord } from "vite-react-ssg";
+import { Navigate, useParams } from "react-router-dom";
 import { Layout } from "./components/Layout";
-import { SiteLoader } from "./components/SiteLoader";
+import { LocaleShell } from "./components/LocaleShell";
+import { getPostSlugs } from "./content/posts";
 import { LEGACY_SERVICE_SLUGS, SERVICES, servicePath } from "./data";
-import { I18nProvider } from "./i18n";
-import { LeadProvider } from "./lead";
-import { scrollToTop } from "./scroll";
+import { LOCALES } from "./paths";
 import { Blog } from "./pages/Blog";
 import { Contract } from "./pages/Contract";
 import { Home } from "./pages/Home";
@@ -17,63 +16,66 @@ import { Service } from "./pages/Service";
 import { Terms } from "./pages/Terms";
 
 function LegacyService() {
-  const { slug = "" } = useParams();
+  const { slug = "", locale = "ar" } = useParams();
   const next = LEGACY_SERVICE_SLUGS[slug];
-  if (next) return <Navigate to={servicePath(next)} replace />;
+  if (next) return <Navigate to={`/${locale}${servicePath(next)}`} replace />;
   if (SERVICES.some((service) => service.slug === slug)) {
-    return <Navigate to={servicePath(slug)} replace />;
+    return <Navigate to={`/${locale}${servicePath(slug)}`} replace />;
   }
-  return <Navigate to="/#services" replace />;
+  return <Navigate to={`/${locale}/#services`} replace />;
 }
 
-function ScrollTop() {
-  const { pathname, hash } = useLocation();
-  useEffect(() => {
-    if (hash) {
-      const id = decodeURIComponent(hash.slice(1));
-      const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-        return;
-      }
-    }
-    scrollToTop();
-  }, [pathname, hash]);
-  return null;
+/** Every locale-prefixed URL the SSG build should emit as static HTML. */
+function allStaticPaths() {
+  const slugs = getPostSlugs();
+  const pages = [
+    "",
+    "portfolio",
+    "packages",
+    "blog",
+    "terms",
+    "contract",
+    ...SERVICES.map((service) => service.slug),
+    ...slugs.map((slug) => `blog/${slug}`),
+  ];
+  return LOCALES.flatMap((locale) => pages.map((page) => (page ? `${locale}/${page}` : locale)));
 }
 
-export default function App() {
-  return (
-    <I18nProvider>
-      <LeadProvider>
-        <BrowserRouter>
-          <SiteLoader />
-          <ScrollTop />
-          <Routes>
-            <Route element={<Layout />}>
-              <Route path="/" element={<Home />} />
-              {SERVICES.map((service) => (
-                <Route
-                  key={service.slug}
-                  path={servicePath(service.slug)}
-                  element={<Service slug={service.slug} />}
-                />
-              ))}
-              <Route path="/services" element={<Navigate to="/#services" replace />} />
-              <Route path="/services/:slug" element={<LegacyService />} />
-              <Route path="/portfolio" element={<Portfolio />} />
-              <Route path="/packages" element={<Packages />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/blog/:slug" element={<Post />} />
-              <Route path="/terms" element={<Terms />} />
-              <Route path="/terms-and-conditions" element={<Navigate to="/terms" replace />} />
-              <Route path="/contract" element={<Contract />} />
-              <Route path="/contracting-policy" element={<Navigate to="/contract" replace />} />
-              <Route path="*" element={<NotFound />} />
-            </Route>
-          </Routes>
-        </BrowserRouter>
-      </LeadProvider>
-    </I18nProvider>
-  );
-}
+const serviceChildren: RouteRecord[] = SERVICES.map((service) => ({
+  path: service.slug,
+  element: <Service slug={service.slug} />,
+}));
+
+export const routes: RouteRecord[] = [
+  {
+    path: "/",
+    element: <Navigate to="/ar/" replace />,
+  },
+  {
+    path: "/:locale",
+    element: <LocaleShell />,
+    getStaticPaths: allStaticPaths,
+    children: [
+      {
+        element: <Layout />,
+        children: [
+          { index: true, element: <Home /> },
+          ...serviceChildren,
+          { path: "services", element: <Navigate to="../#services" replace /> },
+          { path: "services/:slug", element: <LegacyService /> },
+          { path: "portfolio", element: <Portfolio /> },
+          { path: "packages", element: <Packages /> },
+          { path: "blog", element: <Blog /> },
+          { path: "blog/:slug", element: <Post /> },
+          { path: "terms", element: <Terms /> },
+          { path: "terms-and-conditions", element: <Navigate to="../terms" replace /> },
+          { path: "contract", element: <Contract /> },
+          { path: "contracting-policy", element: <Navigate to="../contract" replace /> },
+          { path: "*", element: <NotFound /> },
+        ],
+      },
+    ],
+  },
+];
+
+export default routes;

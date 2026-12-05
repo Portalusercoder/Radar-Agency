@@ -1,0 +1,2 @@
+# Root → default Arabic locale. Pre-rendered /ar/* and /en/* files are served as-is.
+/    /ar/   302

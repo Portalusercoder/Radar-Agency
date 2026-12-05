@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
 import { ui } from "../copy";
 import { PORTFOLIO } from "../data";
+import { useAppPath } from "../hooks/useAppPath";
 import { useI18n } from "../i18n";
 
 const AUTO_MS = 4200;
@@ -9,6 +10,7 @@ const SWIPE_PX = 40;
 
 export function WorkCarousel() {
   const { t, isAr } = useI18n();
+  const path = useAppPath();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -124,7 +126,7 @@ export function WorkCarousel() {
                 aria-hidden={role !== "active"}
               >
                 <Link
-                  to={item.to ?? "/portfolio"}
+                  to={path(item.to ?? "/portfolio")}
                   className="work-slide__link"
                   tabIndex={role === "active" ? 0 : -1}
                   draggable={false}
@@ -171,7 +173,7 @@ export function WorkCarousel() {
             />
           ))}
         </div>
-        <Link to="/portfolio" className="work-show__all">
+        <Link to={path("/portfolio")} className="work-show__all">
           {t(ui.home.workSeeAll)}
           <span aria-hidden>↗</span>
         </Link>

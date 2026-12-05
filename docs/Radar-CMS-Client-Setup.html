@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Radar Agency — Sanity + Cloudflare Launch Brief</title>
+  <style>
+    :root {
+      --ink: #14161c;
+      --blue: #5070ff;
+      --coral: #fd8256;
+      --mute: #6b7080;
+      --line: #e6e4df;
+      --paper: #ffffff;
+      --mist: #f6f5f2;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: var(--mist); color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 11pt; line-height: 1.55;
+    }
+    .page {
+      width: 210mm; min-height: 297mm; margin: 0 auto 24px;
+      padding: 18mm 18mm 20mm; background: var(--paper);
+      box-shadow: 0 8px 30px rgb(20 22 28 / 0.08);
+    }
+    @media print {
+      body { background: white; }
+      .page { width: auto; min-height: auto; margin: 0; padding: 14mm 16mm; box-shadow: none; page-break-after: always; }
+      .page:last-child { page-break-after: auto; }
+      a { color: inherit; text-decoration: none; }
+      .no-print { display: none !important; }
+    }
+    .toolbar {
+      position: sticky; top: 0; z-index: 10; display: flex; gap: 0.75rem; justify-content: center;
+      padding: 0.85rem; background: rgb(255 255 255 / 0.92); border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    .toolbar button, .toolbar a {
+      display: inline-flex; align-items: center; min-height: 2.4rem; padding: 0.45rem 1rem;
+      border: 0; border-radius: 999px; background: var(--blue); color: #fff;
+      font: inherit; font-size: 0.92rem; font-weight: 650; text-decoration: none; cursor: pointer;
+    }
+    .toolbar a.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .brand {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--ink);
+    }
+    .brand h1 { margin: 0; font-size: 1.55rem; letter-spacing: -0.03em; line-height: 1.15; }
+    .brand p { margin: 0.35rem 0 0; color: var(--mute); font-size: 0.88rem; }
+    .pill {
+      flex: none; padding: 0.35rem 0.7rem; border-radius: 999px; background: #eef1ff;
+      color: var(--blue); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    h2 { margin: 1.6rem 0 0.55rem; color: var(--blue); font-size: 1.05rem; letter-spacing: -0.02em; }
+    h3 { margin: 1.15rem 0 0.4rem; font-size: 0.98rem; }
+    p, li { margin: 0 0 0.55rem; }
+    ul, ol { padding-left: 1.2rem; margin: 0 0 0.7rem; }
+    li { margin-bottom: 0.35rem; }
+    .lead { font-size: 1.02rem; }
+    .box {
+      margin: 0.9rem 0 1rem; padding: 0.9rem 1rem; border: 1px solid var(--line);
+      border-radius: 0.75rem; background: var(--mist);
+    }
+    .box.blue { border-color: color-mix(in srgb, var(--blue) 30%, white); background: #f3f5ff; }
+    .box.coral { border-color: color-mix(in srgb, var(--coral) 35%, white); background: color-mix(in srgb, var(--coral) 8%, white); }
+    table { width: 100%; border-collapse: collapse; margin: 0.6rem 0 1rem; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--line); padding: 0.55rem 0.65rem; text-align: left; vertical-align: top; }
+    th {
+      background: var(--mist); font-size: 0.78rem; letter-spacing: 0.03em;
+      text-transform: uppercase; color: var(--mute);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em;
+      background: #f0efeb; padding: 0.05em 0.35em; border-radius: 0.3em;
+    }
+    .checklist li { list-style: none; position: relative; padding-left: 1.5rem; }
+    .checklist li::before { content: "☐"; position: absolute; left: 0; color: var(--blue); font-weight: 700; }
+    .footer-meta {
+      margin-top: 2rem; padding-top: 0.85rem; border-top: 1px solid var(--line);
+      color: var(--mute); font-size: 0.8rem; display: flex; justify-content: space-between; gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    <a class="secondary" href="./Radar-CMS-Client-Setup.pdf" download>Download PDF</a>
+  </div>
+
+  <article class="page">
+    <header class="brand">
+      <div>
+        <h1>Radar Agency<br />Sanity + Cloudflare Launch</h1>
+        <p>Headless CMS · Cloudflare Pages · Arabic default / English · rebuild on publish</p>
+      </div>
+      <span class="pill">Chosen stack</span>
+    </header>
+
+    <p class="lead">
+      Production host is <strong>Cloudflare Pages</strong> (not Vercel Hobby — non-commercial only).
+      Editors publish in Sanity; a webhook rebuilds the static site. Rebuild delay is acceptable. Draft preview is deferred.
+    </p>
+
+    <div class="box blue">
+      <strong>Accounts:</strong> Create Sanity + Cloudflare under the <em>owner’s company email</em>, then invite the agency as Admin.
+      Move domain DNS to Cloudflare, set <code>VITE_SITE_URL</code> to the final https domain, redeploy, then submit <code>/sitemap.xml</code> in Google Search Console.
+    </div>
+
+    <h2>1. What we need from the client / owner</h2>
+    <table>
+      <thead><tr><th>Item</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Company email for Sanity + Cloudflare ownership</td><td>Long-term control under the business</td></tr>
+        <tr><td>Final domain + DNS change rights</td><td>Point nameservers / records to Cloudflare</td></tr>
+        <tr><td>Editor emails</td><td>Sanity seats</td></tr>
+        <tr><td>Confirm Arabic default / English second</td><td>Matches CMS + routes</td></tr>
+        <tr><td>Existing posts / cover images (optional)</td><td>Seed content</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Post content rules (public dataset)</h2>
+    <ul>
+      <li>Localized Arabic + English: title, excerpt, body, SEO fields, cover alt</li>
+      <li>Body image blocks require alt text</li>
+      <li>Videos = YouTube URL embed only (no uploaded video files — protects free-plan bandwidth)</li>
+      <li>Only public marketing fields — no private notes, emails, or contracts in posts</li>
+    </ul>
+
+    <h2>3. Architecture</h2>
+    <ol>
+      <li>Editor publishes in Sanity Studio</li>
+      <li>Sanity webhook hits Cloudflare Deploy Hook</li>
+      <li>Pages runs <code>npm run build</code> (sync posts + sitemap + SSG)</li>
+      <li>Visitors get static HTML from Cloudflare — never call Sanity</li>
+    </ol>
+
+    <div class="footer-meta">
+      <span>Radar Agency · Sanity + Cloudflare Launch</span>
+      <span>Page 1 of 2</span>
+    </div>
+  </article>
+
+  <article class="page">
+    <header class="brand">
+      <div>
+        <h1>Setup checklist</h1>
+        <p>Follow in order before announcing launch</p>
+      </div>
+      <span class="pill">Go-live</span>
+    </header>
+
+    <h2>Sanity</h2>
+    <ul class="checklist">
+      <li>Project created under owner email; agency invited Admin</li>
+      <li>Dataset <code>production</code> (public) + project id shared</li>
+      <li>Schema live: locale fields, image+alt, YouTube embed</li>
+      <li>Test bilingual post published</li>
+    </ul>
+
+    <h2>Cloudflare Pages</h2>
+    <ul class="checklist">
+      <li>Account under owner email; agency invited</li>
+      <li>Git connected · build <code>npm run build</code> · output <code>dist</code> · Node 20+</li>
+      <li>Env: <code>VITE_SITE_URL</code>, <code>VITE_SANITY_PROJECT_ID</code>, <code>VITE_SANITY_DATASET</code></li>
+      <li>Deploy hook created; Sanity webhook pointed at it</li>
+      <li>Publish in Studio → new Pages build confirmed</li>
+    </ul>
+
+    <h2>Domain + SEO</h2>
+    <ul class="checklist">
+      <li>Custom domain on Pages; DNS moved to Cloudflare</li>
+      <li><code>VITE_SITE_URL</code> = final https domain; redeploy once</li>
+      <li>Check <code>/sitemap.xml</code> and <code>/robots.txt</code></li>
+      <li>Google Search Console: verify property + submit sitemap</li>
+      <li>Spot-check WhatsApp / OG preview on a post</li>
+    </ul>
+
+    <h2>Build settings</h2>
+    <table>
+      <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Build command</td><td><code>npm run build</code></td></tr>
+        <tr><td>Output directory</td><td><code>dist</code></td></tr>
+        <tr><td>Node</td><td><code>20</code>+</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box coral">
+      <strong>Out of scope for launch:</strong> draft preview before publish. Changes appear after the Cloudflare rebuild finishes.
+    </div>
+
+    <div class="box blue">
+      <strong>Handover line:</strong>
+      “You write Arabic and English in Sanity. Publish rebuilds the Cloudflare site automatically. Videos are YouTube links only. Live SEO uses static HTML, hreflang, and the submitted sitemap.”
+    </div>
+
+    <div class="footer-meta">
+      <span>Radar Agency · See also docs/CMS-AND-DEPLOY.md</span>
+      <span>Page 2 of 2</span>
+    </div>
+  </article>
+</body>
+</html>

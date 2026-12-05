@@ -4,27 +4,39 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "sync:posts": "node scripts/sync-posts.mjs",
+    "sitemap": "node scripts/generate-sitemap.mjs",
+    "dev": "npm run sync:posts && npm run sitemap && vite-react-ssg dev",
+    "build": "npm run sync:posts && npm run sitemap && vite-react-ssg build",
+    "typecheck": "tsc -b",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite-react-ssg preview",
+    "studio": "sanity dev",
+    "studio:deploy": "sanity deploy"
   },
   "dependencies": {
+    "@portabletext/react": "^8.0.2",
+    "@sanity/client": "^8.17.0",
     "gsap": "^3.15.1",
     "lenis": "^1.3.27",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router-dom": "^7.18.4"
+    "react-router-dom": "^6.30.6"
   },
   "devDependencies": {
+    "@sanity/vision": "^3.99.0",
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",
+    "beasties": "^0.1.0",
     "oxlint": "^1.81.0",
+    "sanity": "^3.99.0",
+    "styled-components": "^6.7.0",
     "tailwindcss": "^4.3.3",
     "typescript": "~6.0.2",
-    "vite": "^8.3.0"
+    "vite": "^8.3.0",
+    "vite-react-ssg": "^0.9.3"
   }
 }

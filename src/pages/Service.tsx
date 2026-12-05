@@ -2,8 +2,10 @@ import type { CSSProperties } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { ArrowIcon } from "../components/ArrowIcon";
 import { Reveal } from "../components/Reveal";
+import { Seo } from "../components/Seo";
 import { ui } from "../copy";
 import { getService, SERVICE_IMAGES, SERVICES, serviceLeadValue, servicePath, SITE } from "../data";
+import { useAppPath } from "../hooks/useAppPath";
 import { useI18n } from "../i18n";
 import { useLead } from "../lead";
 
@@ -37,18 +39,19 @@ function DisplayLines({ lines, isAr }: { lines: string[]; isAr: boolean }) {
 export function Service({ slug }: { slug: string }) {
   const service = getService(slug);
   const { openLead } = useLead();
-  const { t, isAr } = useI18n();
+  const { t, isAr, locale } = useI18n();
+  const path = useAppPath();
 
-  if (!service) return <Navigate to="/" replace />;
+  if (!service) return <Navigate to={path("/")} replace />;
 
   const title = t(service.title);
   const index = SERVICES.findIndex((item) => item.slug === slug);
-  const locale = isAr ? "ar" : "en";
   const others = SERVICES.filter((item) => item.slug !== slug);
   const request = () => openLead({ service: serviceLeadValue(slug) });
 
   return (
     <main className="relative z-[1]">
+      <Seo locale={locale} path={servicePath(slug)} title={service.title} description={service.promise} image={SERVICE_IMAGES[slug]} />
       <section className="svx-hero">
         <div className="svx-hero__frame">
           <div className="svx-hero__copy">
@@ -153,7 +156,7 @@ export function Service({ slug }: { slug: string }) {
                 {others.map((item) => (
                   <li key={item.slug}>
                     <Link
-                      to={servicePath(item.slug)}
+                      to={path(servicePath(item.slug))}
                       className="journal-link journal-link--rich"
                       style={{ ["--svc-img" as string]: `url(${SERVICE_IMAGES[item.slug]})` } as CSSProperties}
                     >

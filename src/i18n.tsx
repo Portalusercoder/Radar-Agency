@@ -4,11 +4,12 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
   type ReactNode,
 } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import { DEFAULT_LOCALE, isLocale, stripLocale, withLocale, type Locale } from "./paths";
 
-export type Locale = "ar" | "en";
+export type { Locale };
 export type Text = { ar: string; en: string };
 
 type I18nContextValue = {
@@ -16,8 +17,9 @@ type I18nContextValue = {
   dir: "rtl" | "ltr";
   isAr: boolean;
   t: (text: Text) => string;
-  setLocale: (locale: Locale) => void;
+  /** Switch language by navigating to the same path under the other locale. */
   toggleLocale: () => void;
+  setLocale: (locale: Locale) => void;
 };
 
 const I18nContext = createContext<I18nContextValue | null>(null);
@@ -32,28 +34,28 @@ const DESCRIPTIONS: Text = {
   en: "Radar runs Snapchat, TikTok, and Google campaigns tied to your Salla or Zid store. Monthly reports in Saudi riyals.",
 };
 
-function readLocale(): Locale {
-  if (typeof window === "undefined") return "ar";
-  return window.localStorage.getItem("radar-locale") === "en" ? "en" : "ar";
-}
-
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(readLocale);
+export function I18nProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
-    document.title = TITLES[locale];
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", DESCRIPTIONS[locale]);
-    window.localStorage.setItem("radar-locale", locale);
   }, [locale]);
 
-  const setLocale = useCallback((next: Locale) => setLocaleState(next), []);
-  const toggleLocale = useCallback(
-    () => setLocaleState((current) => (current === "ar" ? "en" : "ar")),
-    [],
+  const setLocale = useCallback(
+    (next: Locale) => {
+      if (next === locale) return;
+      const bare = stripLocale(location.pathname);
+      navigate(`${withLocale(next, bare)}${location.search}${location.hash}`);
+    },
+    [locale, location.hash, location.pathname, location.search, navigate],
   );
+
+  const toggleLocale = useCallback(() => {
+    setLocale(locale === "ar" ? "en" : "ar");
+  }, [locale, setLocale]);
+
   const t = useCallback((text: Text) => text[locale], [locale]);
 
   const value = useMemo<I18nContextValue>(
@@ -76,3 +78,9 @@ export function useI18n() {
   if (!ctx) throw new Error("useI18n must be used inside I18nProvider");
   return ctx;
 }
+
+export function resolveLocaleParam(value: string | undefined): Locale {
+  return isLocale(value) ? value : DEFAULT_LOCALE;
+}
+
+export { TITLES, DESCRIPTIONS };

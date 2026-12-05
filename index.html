@@ -62,7 +62,7 @@
     </style>
     <script>
       try {
-        var en = localStorage.getItem("radar-locale") === "en";
+        var en = location.pathname.indexOf("/en") === 0;
         document.documentElement.lang = en ? "en" : "ar";
         document.documentElement.dir = en ? "ltr" : "rtl";
         if (en) document.title = "Radar | Digital marketing for the Saudi market";
