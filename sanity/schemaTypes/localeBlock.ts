@@ -41,9 +41,10 @@ const richTextOf = [
     ],
   }),
   defineArrayMember({ type: "youtubeEmbed" }),
+  defineArrayMember({ type: "table" }),
 ];
 
-/** Bilingual Portable Text: paragraphs, images (with alt), YouTube embeds. */
+/** Bilingual Portable Text: paragraphs, images (with alt), YouTube embeds, tables. */
 export const localeBlock = defineType({
   name: "localeBlock",
   title: "Localized rich text",

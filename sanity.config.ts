@@ -1,3 +1,4 @@
+import { table } from "@sanity/table";
 import { visionTool } from "@sanity/vision";
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
@@ -11,8 +12,9 @@ export default defineConfig({
   title: "Radar Agency",
   projectId,
   dataset,
-  plugins: [structureTool(), visionTool()],
+  plugins: [structureTool(), visionTool(), table()],
   schema: {
     types: schemaTypes,
   },
 });
+

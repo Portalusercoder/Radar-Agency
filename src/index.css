@@ -4385,3 +4385,29 @@ html[dir="rtl"] .wk-article__h3 {
   height: 100%;
   border: 0;
 }
+
+.wk-article__table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.wk-article__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+  line-height: 1.45;
+}
+
+.wk-article__table th,
+.wk-article__table td {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--work-fg, #14161c) 14%, transparent);
+  text-align: start;
+  vertical-align: top;
+}
+
+.wk-article__table thead th {
+  background: color-mix(in srgb, var(--work-fg, #14161c) 6%, transparent);
+  font-weight: 650;
+}

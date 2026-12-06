@@ -27,6 +27,7 @@ npm run studio
    - rich text
    - **image** blocks with **alt text**
    - **YouTube embed** blocks (URL only — do **not** upload video files)
+   - **table** blocks (plain-text cells; first row renders as header)
 
 ## 2. Cloudflare Pages
 

@@ -50,6 +50,15 @@ const BODY_PROJECTION = `{
     _key,
     url,
     title
+  },
+  _type == "table" => {
+    _type,
+    _key,
+    rows[] {
+      _key,
+      _type,
+      cells
+    }
   }
 }`;
 

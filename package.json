@@ -24,6 +24,7 @@
     "react-router-dom": "^6.30.6"
   },
   "devDependencies": {
+    "@sanity/table": "^4.0.0",
     "@sanity/vision": "^3.99.0",
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^24.13.3",
@@ -31,6 +32,7 @@
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",
     "beasties": "^0.1.0",
+    "esbuild": "^0.28.2",
     "oxlint": "^1.81.0",
     "sanity": "^3.99.0",
     "styled-components": "^6.7.0",

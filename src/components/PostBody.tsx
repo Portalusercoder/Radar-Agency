@@ -3,6 +3,8 @@ import type { PortableTextBlock } from "@portabletext/types";
 import type { Locale, Text } from "../i18n";
 import type { BlogPost } from "../content/types";
 
+type TableRow = { _key?: string; cells?: string[] };
+
 function youtubeId(url: string): string | null {
   try {
     const parsed = new URL(url);
@@ -56,6 +58,37 @@ const components: PortableTextComponents = {
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />
+        </div>
+      );
+    },
+    table: ({ value }) => {
+      const rows = (value?.rows as TableRow[] | undefined)?.filter((row) => Array.isArray(row?.cells)) || [];
+      if (!rows.length) return null;
+      const [header, ...body] = rows;
+      return (
+        <div className="wk-article__table-wrap">
+          <table className="wk-article__table">
+            {header ? (
+              <thead>
+                <tr>
+                  {(header.cells || []).map((cell, index) => (
+                    <th key={`${header._key || "h"}-${index}`}>{cell}</th>
+                  ))}
+                </tr>
+              </thead>
+            ) : null}
+            {body.length ? (
+              <tbody>
+                {body.map((row, rowIndex) => (
+                  <tr key={row._key || `r-${rowIndex}`}>
+                    {(row.cells || []).map((cell, cellIndex) => (
+                      <td key={`${row._key || rowIndex}-${cellIndex}`}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            ) : null}
+          </table>
         </div>
       );
     },

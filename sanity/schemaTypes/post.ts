@@ -70,7 +70,7 @@ export const post = defineType({
       name: "body",
       title: "Body",
       type: "localeBlock",
-      description: "Use image blocks (with alt) or YouTube embeds — do not upload video files.",
+      description: "Images (with alt), YouTube embeds, or tables. Do not upload video files.",
       validation: (rule) => rule.required(),
     }),
     defineField({
